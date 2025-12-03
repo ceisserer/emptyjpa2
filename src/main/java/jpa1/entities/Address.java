@@ -1,0 +1,54 @@
+package jpa1.entities;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+@Entity
+public class Address {
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    private String city;
+    private String zipCode;
+    private String num;
+
+    @OneToMany(mappedBy = "address")
+    private List<Pupil> pupils = new ArrayList<>();
+    
+
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String getCity() {
+        return city;
+    }
+    public void setCity(String city) {
+        this.city = city;
+    }
+    public String getZipCode() {
+        return zipCode;
+    }
+    public void setZipCode(String zipCode) {
+        this.zipCode = zipCode;
+    }
+    public String getNum() {
+        return num;
+    }
+    public void setNum(String num) {
+        this.num = num;
+    }
+    public List<Pupil> getPupils() {
+        return pupils;
+    }
+
+    
+}

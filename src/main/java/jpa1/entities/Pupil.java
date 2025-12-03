@@ -1,8 +1,11 @@
 package jpa1.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Pupil {
@@ -11,11 +14,17 @@ public class Pupil {
     @GeneratedValue
     private Long id;
 
+    @Column(length = 1024, nullable = false)
     private String firstName;
 
+    @Column(nullable = false, columnDefinition="VARCHAR(123)")
     private String lastName;
 
     private String matNr;
+
+    //@OneToOne
+    @ManyToOne
+    private Address address;
         
     public Pupil(String firstName, String lastName, String matNr) {
         this.firstName = firstName;
@@ -24,6 +33,8 @@ public class Pupil {
     }
 
     public Pupil() {}
+
+    
 
     public String getFirstName() {
         return firstName;
@@ -55,5 +66,13 @@ public class Pupil {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }
