@@ -19,8 +19,13 @@ public class Address {
     private String num;
 
     @OneToMany(mappedBy = "address")
-    private List<Pupil> pupils = new ArrayList<>();
+    private List<Person> persons = new ArrayList<>();
     
+    public Address(String city, String zipCode, String num) {
+        this.city = city;
+        this.zipCode = zipCode;
+        this.num = num;
+    }
 
     public Long getId() {
         return id;
@@ -46,8 +51,8 @@ public class Address {
     public void setNum(String num) {
         this.num = num;
     }
-    public List<Pupil> getPupils() {
-        return pupils;
+    public List<Person> getPersons() {
+        return persons;
     }
 
     
