@@ -3,12 +3,17 @@ package jpa1.entities;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Transient;
 
+
+@NamedQuery(name = "Person.findByLastName", query = "SELECT p FROM Person p WHERE p.lastName=:lastName")
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Person {
@@ -23,8 +28,11 @@ public class Person {
     private String lastName;
 
     //@OneToOne
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Address address;
+
+    @Transient // Properties annotiert mit @Transient existieren nur im Objektmodell, nicht in der Datenbank
+    int someValue;
     
     public Person() {}
 

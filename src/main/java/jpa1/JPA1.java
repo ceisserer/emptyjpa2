@@ -161,12 +161,35 @@ public class JPA1 {
         // Dabei werden veränderliche Werte der Query (z.B. Werte für die Selektion, aber auch Werte für Insert/Update etc) als separate Parameter übergeben,
         // anstatt direkt im Querystring. Das DBMS / der Datenbanktreiber weiß dann, dass es sich nur um Werte handelt und wird niemals versuchen, ev. enthaltenes SQL zu interpretieren.
 
-        //city = "Linz";
+
 
         // Positional Parameters werden über deren Position (eine Zahl) referenziert
          System.out.println(em.createQuery("SELECT p FROM Person p WHERE p.address.city=?1", Person.class)
              .setParameter(1, city)
              .getResultList().size());
     
+         System.out.println(em.createQuery("SELECT p FROM Person p WHERE p.address.city=:cityName", Person.class)
+             .setParameter("cityName", city)
+             .getResultList().size());
+        
+        em.createNamedQuery("Person.findByLastName")
+            .setParameter("lastName", "Berger").getResultList();
+
+        
+        em.createQuery("SELECT a FROM Address a WHERE size(a.persons) > 1").getResultList();
+        em.createQuery("SELECT p FROM Person p WHERE p.address=:address")
+                                        .setParameter("address", huberAddress).getResultList();
+
+        em.createQuery("SELECT a FROM Address a WHERE :person MEMBER OF a.persons")
+            .setParameter("person", p1)
+            .getResultList();
+
+        em.createQuery("SELECT a FROM Address a WHERE a.coord.xCoord > 1000")
+            .getResultList();
+        
+
+        //huberAddress.getPersons().size();
+
+
     }
 }

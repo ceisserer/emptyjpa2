@@ -7,9 +7,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToOne;
 
 @Entity
+@NamedQuery(name = "Pupil.findByFirstName", query = "select p from Pupil p where p.firstName=:firstName")
 public class Pupil extends Person {
     //@Column(nullable = false)
     private String matNr;

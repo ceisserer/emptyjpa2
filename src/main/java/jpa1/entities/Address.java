@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Address {
@@ -18,9 +20,14 @@ public class Address {
     private String zipCode;
     private String num;
 
-    @OneToMany(mappedBy = "address")
+    private Coordinate coord;
+
+
+    @OneToMany(fetch = FetchType.EAGER,mappedBy = "address")
     private List<Person> persons = new ArrayList<>();
     
+    public Address() {}
+
     public Address(String city, String zipCode, String num) {
         this.city = city;
         this.zipCode = zipCode;
